@@ -1,0 +1,75 @@
+/* ============================================
+   THE MATRIX Pharmacy Management System
+   Colors: Green (#10B981), Blue (#3B82F6), White
+   ============================================ */
+
+/* CSS Variables */
+:root {
+    --matrix-green: #10B981;
+    --matrix-green-dark: #059669;
+    --matrix-blue: #3B82F6;
+    --matrix-blue-dark: #2563EB;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-700: #374151;
+    --white: #ffffff;
+}
+
+/* Global Styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--gray-50); color: var(--gray-700); }
+
+/* Buttons */
+.btn-primary { background: var(--matrix-green); color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; transition: 0.2s; border: none; cursor: pointer; }
+.btn-primary:hover { background: var(--matrix-green-dark); transform: translateY(-1px); }
+
+/* Cards */
+.card { background: var(--white); border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 1.5rem; }
+
+/* Tables */
+.table-container { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { background: var(--gray-100); padding: 0.75rem 1rem; text-align: left; font-weight: 600; }
+.table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--gray-200); }
+
+/* Sidebar (fixed left) */
+.sidebar { position: fixed; left: 0; top: 64px; bottom: 0; width: 260px; background: white; border-right: 1px solid var(--gray-200); overflow-y: auto; z-index: 40; }
+.sidebar a { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: var(--gray-700); text-decoration: none; transition: 0.2s; }
+.sidebar a:hover, .sidebar a.active { background: #ECFDF5; color: var(--matrix-green); }
+
+/* POS product grid */
+.pos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+.product-card { background: white; border: 1px solid var(--gray-200); border-radius: 0.5rem; padding: 0.75rem; cursor: pointer; transition: 0.2s; }
+.product-card:hover { border-color: var(--matrix-green); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+
+/* Badges */
+.badge-green { background: #ECFDF5; color: var(--matrix-green-dark); padding: 0.25rem 0.5rem; border-radius: 9999px; font-size: 0.75rem; }
+.badge-red { background: #FEF2F2; color: #DC2626; }
+.badge-yellow { background: #FFFBEB; color: #D97706; }
+
+/* Report card hover effect (new) */
+.card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+    .sidebar.open { transform: translateX(0); }
+}
+
+/* Sidebar active link glow */
+.sidebar-active {
+    background: linear-gradient(90deg, #ECFDF5 0%, rgba(236,253,245,0) 100%);
+    color: #10B981 !important;
+    font-weight: 600;
+}
+/* Better dropdown */
+#user-dropdown {
+    transition: opacity 0.2s;
+}
